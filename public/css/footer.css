@@ -1,0 +1,8 @@
+.footer {
+    background: linear-gradient(to right, #5b2c83, #3b91cf);
+    color: white;
+    text-align: center;
+    padding: 8px 0;            /* dulu 12px → jadi 8px */
+    font-size: 13px;           /* dulu 14px → jadi 13px */
+    font-family: 'Ubuntu', sans-serif;
+}

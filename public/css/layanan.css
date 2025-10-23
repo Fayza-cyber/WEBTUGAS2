@@ -1,0 +1,237 @@
+/* ---------- LAYANAN ---------- */
+
+/* ---------- HERO LAYANAN KAMI ---------- */
+.hero-layanan {
+    position: relative;
+    width: 100%;
+    height: 320px;
+    overflow: hidden;
+}
+
+.hero-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    z-index: 0;
+}
+
+/* Overlay gradasi lembut ungu → biru */
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, rgba(83, 24, 94, 0.7), rgba(61, 109, 204, 0.4));
+    z-index: 1;
+}
+
+/* Konten teks di atas gambar */
+.hero-content-layanan {
+    position: absolute;
+    top: 50%;
+    left: 100px;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    z-index: 2;
+}
+
+
+/* Teks judul di atas gambar */
+.hero-content-layanan h1 {
+    color: #fff;
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    opacity: 0;
+    animation: fadeInHero 1.2s ease-out forwards;
+}
+
+/* Animasi fade-in */
+@keyframes fadeInHero {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ---------- RESPONSIVE ---------- */
+
+/* Tablet */
+@media (max-width: 1024px) {
+    .hero-layanan {
+        height: 260px;
+    }
+
+    .hero-content {
+        left: 70px;
+    }
+
+    .hero-content h1 {
+        font-size: 30px;
+    }
+
+    .hero-left-border {
+        height: 30px;
+    }
+}
+
+/* HP */
+@media (max-width: 768px) {
+    .hero-layanan {
+        height: 220px;
+    }
+
+    .hero-content {
+        left: 40px;
+        gap: 10px;
+    }
+
+    .hero-content h1 {
+        font-size: 22px;
+    }
+
+    .hero-left-border {
+        height: 24px;
+    }
+}
+
+/* HP kecil */
+@media (max-width: 480px) {
+    .hero-layanan {
+        height: 180px;
+    }
+
+    .hero-content {
+        left: 25px;
+        gap: 8px;
+    }
+
+    .hero-content h1 {
+        font-size: 18px;
+    }
+
+    .hero-left-border {
+        height: 20px;
+    }
+}
+
+.layanan {
+    background: #fbfbfd;
+    text-align: center;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); /* otomatis 3 kolom */
+    gap: 20px;
+    max-width: 1000px; /* lebih kecil biar proporsional */
+    margin: 40px auto 0;
+    padding: 0 20px;
+}
+
+.card {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.card img {
+    width: 100%;
+    height: 170px; /* 🔹 sesuai ukuran gambar referensi */
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card:hover img {
+    transform: scale(1.05);
+}
+
+.overlay-layanan {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.4), transparent);
+    z-index: 0;
+}
+
+.card-title {
+    position: absolute;
+    bottom: 10px;
+    left: 15px;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    z-index: 1;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.6);
+}
+
+/* Overlay gradasi di atas gambar */
+.overlay-layanan {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to right,
+        rgba(70, 7, 78, 0.9) 0%,
+        rgba(70, 7, 78, 0.5) 40%,
+        rgba(70, 7, 78, 0.2) 70%,
+        transparent 100%
+    );
+    z-index: 0;
+}
+
+/* Tulisan judul card */
+.card-title {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 500;
+    z-index: 1;
+    text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.6);
+}
+
+/* Tombol Layanan Kami */
+.btn-group.layanan-btn {
+    justify-content: flex-start; /* kiri */
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.btn-outline-oval {
+    background: none;
+    border: 2px solid transparent;
+    border-image: linear-gradient(90deg, #5b1b6d, #4a90e2);
+    border-image-slice: 1;
+    color: #2f73c0;
+    font-size: 16px;
+    font-weight: 500;
+    padding: 14px 50px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-outline-oval:hover {
+    background: linear-gradient(90deg, #5b1b6d, #4a90e2);
+    color: #fff;
+}

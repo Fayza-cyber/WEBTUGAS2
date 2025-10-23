@@ -1,0 +1,175 @@
+/* ---------- TENTANG ---------- */
+
+    /* ---------- HERO SECTION ---------- */
+    .hero {
+    position: relative;
+    width: 100%;
+    height: 320px;
+    overflow: hidden;
+    }
+
+    .hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    }
+
+    /* Gradasi overlay di atas gambar */
+    .hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, rgba(83, 24, 94, 0.8), rgba(61, 109, 204, 0.5));
+    z-index: 1;
+    }
+
+    /* Konten teks di dalam gambar */
+    .hero-contenttentang {
+    position: absolute;
+    top: 50%;
+    left: 100px;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    z-index: 2;
+    color: #fff;
+    animation: fadeInHero 1.2s ease-out forwards;
+    }
+
+    .hero-left-border {
+    width: 4px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 2px;
+    }
+
+    .hero-content h1 {
+    font-size: 32px;
+    font-weight: 600;
+    margin: 0;
+    letter-spacing: 1px;
+    }
+
+    /* Responsif */
+    @media (max-width: 768px) {
+    .hero {
+        height: 240px;
+    }
+
+    .hero-content {
+        left: 30px;
+    }
+
+    .hero-content h1 {
+        font-size: 24px;
+    }
+    }
+
+.about {
+    background: #fff;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 22px;
+    color: #555;
+    margin-bottom: 18px;
+    letter-spacing: 1px;
+}
+
+.lead {
+    max-width: 900px;
+    margin: 0 auto;
+    color: #666;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.divider {
+    width: 80%;
+    border: 0;
+    height: 1px;
+    background: #eee;
+    margin: 36px auto 0;
+}
+
+
+/* ---------- PROFIL SECTION ---------- */
+.profil {
+    max-width: 900px;           /* biar paragrafnya gak kepanjangan */
+    margin: 60px auto;          /* center seluruh block di halaman */
+    padding: 0 20px;
+}
+
+.profil .section-title {
+    text-align: left;           /* 🔹 judul di kiri */
+    font-size: 28px;
+    font-weight: 700;
+    color: #222;
+    margin-bottom: 16px;
+}
+
+.profil p {
+    text-align: center;         /* 🔹 teks paragraf di tengah */
+    font-size: 16px;
+    color: #444;
+    line-height: 1.7;
+}
+
+/* ---------- VISI & MISI DUA KOLOM ---------- */
+.visi-misi-container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    max-width: 1000px;
+    margin: 40px auto 0;
+    flex-wrap: wrap;
+}
+
+.visi-misi-item {
+    flex: 1;
+    min-width: 300px;
+    background: #fff; /* 🔹 PUTIH polos */
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+}
+
+.visi-misi-item img {
+    width: 100%;       /* otomatis menyesuaikan kolom */
+    max-width: 500px;  /* batas maksimal */
+    height: auto;
+    margin-bottom: 15px;
+}
+
+.visi-misi-item h3 {
+    color:#555 ;
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+
+.visi-misi-item p {
+    color: #555;
+    line-height: 1.6;
+    font-size: 15px;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 768px) {
+    .visi-misi-container {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .visi-misi-item img {
+        width: 60%;          /* biar responsif */
+        max-width: 180px;    /* batas atas */
+        min-width: 120px;    /* batas bawah */
+        margin: 0 auto;      /* tetap di tengah */
+        display: block;
+    }
+}

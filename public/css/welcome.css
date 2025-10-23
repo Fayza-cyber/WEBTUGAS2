@@ -1,0 +1,423 @@
+/* ---------- HERO ---------- */
+/* ---------- HERO SECTION ---------- */
+.hero-section {
+    position: relative;
+    background-image: url("../images/images/picgedung.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: calc(100vh + 40px);
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+    padding-left: 80px;
+    color: white;
+    margin-top: -40px;
+    z-index: 1;
+}
+
+.hero-content {
+    background: linear-gradient(to right, #46074e, rgb(25, 123, 208, 0.8));
+    box-shadow: 10px 10px 4px 0px rgba(0,0,0,0.2);
+    position: absolute;
+    bottom: 14%;
+    left: 5%;
+    width: 621px;
+    height: 120px;
+    max-width: 90%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 30px 40px;
+    gap: 40px;
+}
+
+.hero-content::before {
+    content: "";
+    position: absolute;
+    left: 27px;
+    top: 0;
+    width: 1px;
+    height: 70%;
+    background-color: hsla(0, 0%, 100%, 0.4);
+    border-radius: 2px;
+}
+
+.hero-content h2 {
+    font-size: 20px;
+    padding-left: 10px;
+    font-weight: 500;
+    color: white;
+    margin: 0;
+}
+
+.hero-content p {
+    color: #fff;
+    margin: 0;
+}
+
+.hero-btn {
+    background-color: #3b91cf;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.3px;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.hero-btn:hover {
+    background-color: #327cb2;
+    transform: translateY(-2px);
+}
+
+/* ---------- RESPONSIVE HERO ---------- */
+@media (max-width: 1024px) {
+    .hero-section {
+        height: 80vh;
+        padding-left: 40px;
+        background-size: cover;
+        background-position: center top;
+    }
+
+    .hero-content {
+        width: 80%;
+        height: auto;
+        padding: 20px 30px;
+        gap: 25px;
+    }
+
+    .hero-content h2 {
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-section {
+        height: 65vh;
+        padding-left: 20px;
+        align-items: flex-end;
+        background-size: cover;
+        background-position: center;
+    }
+
+    .hero-content {
+        position: relative;
+        bottom: auto;
+        left: 0;
+        width: 90%;
+        height: auto;
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: left;
+        padding: 18px 20px;
+        gap: 10px;
+    }
+
+    .hero-content::before {
+        display: none;
+    }
+
+    .hero-content h2 {
+        font-size: 16px;
+        line-height: 1.4;
+    }
+
+    .hero-content p {
+        font-size: 14px;
+    }
+
+    .hero-btn {
+        font-size: 13px;
+        padding: 8px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-section {
+        height: 60vh;
+        padding-left: 10px;
+        background-size: contain; /* 🔥 gambar menyesuaikan tanpa ketarik */
+        background-position: top center;
+    }
+
+    .hero-content {
+        width: 95%;
+        padding: 14px 16px;
+        gap: 8px;
+    }
+
+    .hero-content h2 {
+        font-size: 14px;
+    }
+
+    .hero-content p {
+        font-size: 13px;
+    }
+
+    .hero-btn {
+        font-size: 12px;
+        padding: 7px 18px;
+    }
+}
+
+/* ---------- SECTION UMUM ---------- */
+.section {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 28px;
+}
+
+.lead {
+    max-width: 720px;
+    margin: 0 auto 20px;
+    font-size: 16px;
+    color: #666;
+    line-height: 1.7;
+}
+
+.divider {
+    width: 80%;
+    max-width: 900px;
+    margin: 20px auto;
+    border: none;
+    border-bottom: 1px solid #eee;
+}
+
+/* ---------- LAYANAN ---------- */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+    justify-items: center;
+}
+
+.card {
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    width: 100%;
+    max-width: 330px;
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.card:hover img {
+    transform: scale(1.05);
+}
+
+.overlay-layanan {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(68,24,96,0.4), rgba(43,104,192,0.4));
+}
+
+.card-title {
+    position: absolute;
+    bottom: 16px;
+    left: 20px;
+    color: #fff;
+    font-size: 17px;
+    font-weight: 500;
+}
+
+/* ---------- MITRA ---------- */
+.mitra {
+    background: #fff;
+    text-align: center;
+}
+
+.partners {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.partner-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    width: 180px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.partner-card img {
+    max-width: 100%;
+    max-height: 80px;
+    object-fit: contain;
+    opacity: 0.95;
+}
+
+/* ---------- CTA ---------- */
+.cta {
+    background: #fff;
+    text-align: center;
+}
+
+.cta-inner {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 28px 36px;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #5b1b6d, #4a90e2);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    text-align: left;
+}
+
+.cta-text h3 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.cta-text p {
+    margin: 6px 0 0;
+    font-size: 14px;
+    opacity: 0.95;
+}
+
+.cta-btn {
+    border: 2px solid rgba(255,255,255,0.9);
+    padding: 12px 26px;
+    border-radius: 28px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.cta-btn:hover {
+    background: rgba(255,255,255,0.15);
+}
+
+/* ---------- ARTIKEL ---------- */
+.article-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 kolom */
+    gap: 28px;
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 0 20px;
+    justify-items: center;
+}
+
+.article-card {
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(20,30,60,0.05);
+    overflow: hidden;
+    padding-bottom: 16px;
+    max-width: 300px;
+    background: #fff;
+    transition: 0.3s;
+}
+
+.article-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 28px rgba(20,30,60,0.1);
+}
+
+.article-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+}
+
+.article-card h4 {
+    margin: 16px;
+    font-weight: 500;
+    color: #444;
+    font-size: 16px;
+    line-height: 1.4;
+}
+
+/* ---------- HUBUNGI ---------- */
+.hubungi-section {
+    text-align: center;
+    padding: 60px 20px 80px;
+}
+
+.hubungi-section h2 {
+    font-size: 22px;
+    margin-bottom: 8px;
+    color: #444;
+}
+
+.hubungi-section h3 {
+    margin-bottom: 10px;
+    font-weight: 500;
+    color: #666;
+}
+
+.hubungi-section p {
+    color: #555;
+    font-size: 15px;
+    line-height: 1.6;
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+.btn-group {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.btn-gradient-oval {
+    background: linear-gradient(90deg, #5b1b6d, #4a90e2);
+    border: none;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 500;
+    padding: 14px 50px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-outline-oval {
+    background: transparent;
+    border: 2px solid #4a90e2;
+    color: #4a90e2;
+    font-size: 15px;
+    font-weight: 500;
+    padding: 14px 50px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-gradient-oval:hover,
+.btn-outline-oval:hover {
+    opacity: 0.85;
+}
