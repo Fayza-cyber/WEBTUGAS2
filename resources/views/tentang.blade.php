@@ -11,7 +11,6 @@
     <div class="hero-overlay"></div> <!-- lapisan gradasi -->
 
     <div class="hero-contenttentang">
-        <div class="hero-left-border"></div>
         <h1>TENTANG KAMI</h1>
     </div>
 </section>

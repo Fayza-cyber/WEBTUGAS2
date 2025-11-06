@@ -34,5 +34,12 @@ return [
             'channel' => env('SLACK_BOT_USER_DEFAULT_CHANNEL'),
         ],
     ],
+    
+    // <--- BAGIAN TAMBAHAN DAN PERBAIKAN ANDA DI SINI --->
+    'recaptcha' => [
+        'site_key' => env('RECAPTCHA_SITE_KEY'),
+        'secret' => env('RECAPTCHA_SECRET_KEY'),
+    ],
+    // <--- AKHIR PERBAIKAN --->
 
 ];

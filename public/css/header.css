@@ -15,7 +15,7 @@ body {
     color: white;
     width: 100%;
     box-sizing: border-box;
-    flex-wrap: wrap; /* biar elemen bisa turun ke bawah kalau sempit */
+    flex-wrap: wrap;
 }
 
 .nav-left {
@@ -34,7 +34,6 @@ body {
 .nav-center {
     display: flex;
     gap: 25px;
-    flex-wrap: wrap; /* biar rapi kalau sempit */
     justify-content: center;
 }
 
@@ -105,12 +104,86 @@ body {
     color: #3b91cf;
 }
 
-/* ===========================
-   🔵 RESPONSIVE DESIGN
-=========================== */
+/* --- Tombol Hamburger --- */
+.hamburger {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    color: #fff;
+    cursor: pointer;
+    margin-right: 10px;
+}
 
-/* ✅ DESKTOP (default) */
-/* Tidak perlu diubah, semua sudah ideal */
+/* =========================
+   🔵 RESPONSIVE STYLE
+========================= */
+@media (max-width: 992px) {
+    .hamburger {
+        display: block;
+    }
+
+    /* NAV MENU HIDDEN */
+    .nav-center {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: linear-gradient(to right, #5b2c83, #3b91cf);
+        padding: 15px 0;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        border-radius: 0 0 20px 20px;
+        text-align: center;
+        z-index: 999;
+    }
+
+    .nav-center.show {
+        display: flex;
+    }
+
+    .nav-center a {
+        padding: 12px 0;
+        color: #fff;
+        border-bottom: 1px solid rgba(255,255,255,0.2);
+        font-size: 16px;
+    }
+
+    .nav-center a:last-child {
+        border-bottom: none;
+    }
+
+    /* NAV-RIGHT muncul di bawah menu */
+    .nav-right {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        background: linear-gradient(to right, #5b2c83, #3b91cf);
+        padding: 12px 0 20px;
+        border-radius: 0 0 20px 20px;
+    }
+
+    /* Saat menu ditampilkan, nav-right juga ikut muncul */
+    .nav-center.show + .nav-right {
+        display: flex;
+    }
+
+    .nav-right .search-box input {
+        width: 80%;
+        border-bottom: 1.5px solid #fff;
+    }
+
+    .nav-right .btn-primary {
+        margin-top: 12px;
+    }
+
+    .navbar {
+        justify-content: space-between;
+        padding: 10px 20px;
+    }
+}
 
 /* ✅ TABLET (max-width: 1024px) */
 @media (max-width: 1024px) {
@@ -140,23 +213,14 @@ body {
 /* ✅ MOBILE (max-width: 768px) */
 @media (max-width: 768px) {
     .navbar {
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 16px 24px;
-        gap: 12px;
-    }
-
-    .nav-center {
-        justify-content: flex-start;
-        flex-wrap: wrap;
-        gap: 16px;
-    }
-
-    .nav-right {
         flex-direction: row;
-        justify-content: flex-start;
-        width: 100%;
-        gap: 16px;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 24px;
+    }
+
+    .nav-center a {
+        font-size: 15px;
     }
 
     .search-box input {
@@ -179,10 +243,6 @@ body {
     .logo-img {
         width: 24px;
         height: 24px;
-    }
-
-    .nav-center {
-        gap: 12px;
     }
 
     .nav-center a {

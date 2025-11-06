@@ -1,0 +1,294 @@
+/* ===================================
+HUBUNGI KAMI PAGE (RESPONSIVE SAMA DENGAN LAYANAN)
+=================================== */
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: ubuntu, sans-serif;
+}
+
+body {
+    background-color: #fff;
+    color: #333;
+}
+
+/* ---------- HERO HUBUNGI ---------- */
+.hero-hubungi {
+    position: relative;
+    width: 100%;
+    height: 320px;
+    overflow: hidden;
+}
+
+.hero-hubungi .hero-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    z-index: 0;
+    filter: brightness(65%);
+    transition: transform 0.4s ease;
+}
+
+.hero-hubungi:hover .hero-img {
+    transform: scale(1.03);
+}
+
+/* Gradasi kiri */
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to right,
+        rgba(83, 24, 94, 0.8) 0%,
+        rgba(83, 24, 94, 0.4) 25%,
+        rgba(0, 0, 0, 0) 60%
+    );
+    z-index: 1;
+}
+
+/* Konten hero */
+.hero-contenthubungi {
+    position: absolute;
+    top: 50%;
+    left: 100px;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    z-index: 2;
+}
+
+.hero-contenthubungi h1 {
+    color: #fff;
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    opacity: 0;
+    animation: fadeInHero 1.2s ease-out forwards;
+}
+
+/* Animasi */
+@keyframes fadeInHero {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- FORM KONTAK ---------- */
+.contact-section {
+    width: 100%;
+    background: #fff;
+    padding: 80px 60px;
+}
+
+.contact-section h2 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #333;
+    text-align: left;
+    max-width: 1000px;
+    margin: 0 auto 30px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+.contact-form {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.form-group {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.form-group input,
+.form-group textarea {
+    flex: 1;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 12px 14px;
+    font-size: 0.95rem;
+    color: #333;
+    outline: none;
+    transition: 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #4a90e2;
+    box-shadow: 0 0 6px rgba(74, 144, 226, 0.2);
+}
+
+textarea {
+    width: 100%;
+    resize: vertical;
+    min-height: 120px;
+}
+
+/* CAPTCHA & BUTTON */
+.captcha-group {
+    display: flex;
+    justify-content: space-between; /* tombol di kanan, captcha di kiri */
+    align-items: center;
+    margin-top: 30px;
+    gap: 20px;
+    border-top: 1px solid #eee;
+    padding-top: 20px;
+}
+
+
+.captcha-group .g-recaptcha {
+    flex-shrink: 0;
+}
+
+.btn-kirim {
+    background: none;
+    border: 2px solid #4a4aef;
+    color: #4a4aef;
+    padding: 12px 36px;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-kirim:hover {
+    background: linear-gradient(90deg, #5b1b6d, #4a90e2);
+    color: #fff;
+    border-color: transparent;
+}
+
+/* ---------- LOKASI ---------- */
+.lokasi-section {
+    background: #fff;
+    padding: 80px 60px;
+    border-top: 1px solid #eee;
+}
+
+.lokasi-section h2 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #333;
+    text-align: left;
+    max-width: 1000px;
+    margin: 0 auto 40px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+.lokasi {
+    max-width: 1000px;
+    margin: 0 auto 40px;
+    text-align: left;
+}
+
+.lokasi h3 {
+    color: #000;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.lokasi p {
+    font-size: 0.95rem;
+    color: #555;
+    line-height: 1.7;
+}
+
+/* ---------- RESPONSIVE ---------- */
+
+/* Tablet */
+@media (max-width: 1024px) {
+    .hero-hubungi {
+        height: 260px;
+    }
+
+    .hero-contenthubungi {
+        left: 70px;
+    }
+
+    .hero-contenthubungi h1 {
+        font-size: 30px;
+    }
+
+    .contact-section, .lokasi-section {
+        padding: 60px 40px;
+    }
+
+    .contact-section h2, .lokasi-section h2 {
+        font-size: 1.2rem;
+    }
+}
+
+/* HP */
+@media (max-width: 768px) {
+    .hero-hubungi {
+        height: 220px;
+    }
+
+    .hero-contenthubungi {
+        left: 40px;
+        gap: 10px;
+    }
+
+    .hero-contenthubungi h1 {
+        font-size: 22px;
+    }
+
+    .form-group {
+        flex-direction: column;
+    }
+
+    /* CAPTCHA dan tombol vertikal di HP */
+    .captcha-group {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .contact-section, .lokasi-section {
+        padding: 50px 30px;
+    }
+
+    .btn-kirim {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* HP kecil */
+@media (max-width: 480px) {
+    .hero-hubungi {
+        height: 180px;
+    }
+
+    .hero-contenthubungi {
+        left: 25px;
+        gap: 8px;
+    }
+
+    .hero-contenthubungi h1 {
+        font-size: 18px;
+    }
+
+    .contact-section, .lokasi-section {
+        padding: 40px 20px;
+    }
+
+    .form-group input, .form-group textarea {
+        font-size: 0.9rem;
+    }
+
+    .btn-kirim {
+        width: 100%;
+        text-align: center;
+    }
+}

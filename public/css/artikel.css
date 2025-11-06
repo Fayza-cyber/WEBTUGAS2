@@ -1,0 +1,415 @@
+    /* ================================
+    GLOBAL RESET & BASE
+    ================================ */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: "ubuntu", sans-serif;
+        background: #fafafa;
+        color: #333;
+        line-height: 1.6;
+        text-align: center; /* semua teks center secara default */
+    }
+
+/* ================================
+   HERO SECTION (revisi responsif)
+================================ */
+.hero-artikel {
+    position: relative;
+    width: 100%;
+    height: 65vh;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    justify-content: start;
+}
+
+.hero-artikel .hero-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to right,
+        rgba(83, 24, 94, 0.8) 0%,
+        rgba(83, 24, 94, 0.4) 25%,
+        rgba(0, 0, 0, 0) 60%
+    );
+    z-index: 1;
+}
+
+.hero-content-artikel {
+    position: absolute;
+    top: 85%;
+    left: 20%;
+    transform: translateY(-50%);
+    color: white;
+    z-index: 2;
+    max-width: 800px;
+    text-align: left;
+}
+
+.hero-content-artikel h6 {
+    font-size: clamp(14px, 2vw, 20px);
+    font-weight: 500;
+    margin-bottom: 4px;
+}
+
+.hero-content-artikel p {
+    font-size: clamp(12px, 2.2vw, 22px);
+    font-weight: 500;
+    letter-spacing: 1.2px;
+    line-height: 1.3;
+}
+
+/* ================================
+   HERO RESPONSIVE FIX
+================================ */
+@media (max-width: 992px) {
+    .hero-content-artikel {
+        top: 80%;
+        left: 10%;
+        max-width: 90%;
+    }
+
+    .hero-content-artikel h6 {
+        font-size: 1rem;
+    }
+
+    .hero-content-artikel p {
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-artikel {
+        height: 50vh;
+    }
+
+    .hero-content-artikel {
+        top: 70%;
+        left: 8%;
+        transform: translateY(-40%);
+        text-align: left;
+        max-width: 90%;
+    }
+
+    .hero-content-artikel h6 {
+        font-size: 0.9rem;
+    }
+
+    .hero-content-artikel p {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-artikel {
+        height: 45vh;
+    }
+
+    .hero-content-artikel {
+        top: 65%;
+        left: 5%;
+        transform: translateY(-30%);
+        max-width: 90%;
+        text-align: center;
+    }
+
+    .hero-content-artikel h6 {
+        font-size: 0.85rem;
+    }
+
+    .hero-content-artikel p {
+        font-size: 0.95rem;
+    }
+}
+
+/* ================================
+   FEATURED SECTION (dua kolom sejajar)
+================================ */
+.featured {
+    text-align: center;
+    padding: 60px 20px;
+    background: none;
+}
+
+.featured-grid {
+    display: flex;
+    justify-content: center; /* posisi di tengah */
+    align-items: stretch;
+    gap: 30px;
+    flex-wrap: wrap; /* agar responsif */
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.featured-card {
+    background: none; /* tanpa kotak putih */
+    border-radius: 12px;
+    overflow: hidden;
+    width: 420px;
+    cursor: pointer;
+    text-align: left;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.featured-card img {
+    width: 100%;
+    height: 220px;           /* sedikit lebih kecil agar proporsional */
+    object-fit: cover;       /* jaga proporsi gambar */
+    border-radius: 12px;     /* biar sudut sama kayak card */
+    margin-bottom: 15px;
+    display: block;
+}
+
+.featured-card h3 {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: #222;
+    line-height: 1.5;
+    padding: 0 5px;
+}
+
+.featured-card:hover {
+    transform: translateY(-4px);
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+@media (max-width: 768px) {
+    .featured-grid {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .featured-card {
+        width: 90%;
+    }
+
+    .featured-card img {
+        height: 180px; /* sedikit lebih kecil di HP */
+    }
+}
+
+/* ================================
+   MITRA KAMI SECTION
+   ================================ */
+.mitra {
+    padding: 80px 20px;
+    width: 100%;
+    background: transparent;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-bottom: 40px;
+    color: #222;
+    text-align: left; /* ubah dari center ke kiri */
+    width: 100%;
+    max-width: 820px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Layout vertikal (tanpa grid) */
+.mitra-left {
+    width: 100%;
+    margin-bottom: 50px;
+}
+
+.mitra-large {
+    width: 100%;
+    max-width: 900px;
+    border-radius: 14px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    object-fit: cover;
+}
+
+/* Daftar mitra */
+.mitra-list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+    width: 100%;
+    margin-top: 40px;
+}
+
+/* Setiap item daftar */
+.mitra-item {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 20px;
+    background: none;
+    padding: 14px 10px;
+    transition: transform 0.3s ease;
+    width: 100%;
+    max-width: 820px;
+    min-height: 110px; /* tinggi seragam */
+    box-sizing: border-box;
+}
+
+.mitra-item:hover {
+    transform: translateY(-3px);
+}
+
+/* Thumbnail gambar */
+.mitra-thumb {
+    width: 220px; /* lebih besar dari sebelumnya */
+    height: 130px; /* sedikit lebih tinggi */
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    flex-shrink: 0; /* supaya gambar tidak mengecil */
+}
+
+/* Metadata (judul + tanggal) */
+.mitra-meta {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: left;
+}
+
+.mitra-title {
+    font-size: 1.05rem;
+    color: #222;
+    margin-bottom: 6px;
+    line-height: 1.4;
+}
+
+.mitra-date {
+    font-size: 0.85rem;
+    color: #777;
+}
+
+/* Responsif untuk layar kecil */
+@media (max-width: 768px) {
+    .mitra-item {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        min-height: auto;
+    }
+
+    .mitra-thumb {
+        width: 90%;
+        height: auto;
+    }
+
+    .mitra-meta {
+        text-align: center;
+    }
+}
+
+/* ================================
+   PAGINATION (angka oval + panah)
+================================ */
+.pagination {
+    margin-top: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Tombol angka */
+.pagination .page {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 8px 18px;
+    border: 1.5px solid #4a90e2;
+    border-radius: 999px; /* oval */
+    color: #4a90e2;
+    font-size: 0.85rem;
+    text-decoration: none;
+    font-weight: 500;
+    background: #fff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+}
+
+.pagination .page:hover {
+    background: linear-gradient(90deg, #5b1b6d, #4a90e2);
+    color: #fff;
+    border-color: transparent;
+    transform: translateY(-1px);
+}
+
+.pagination .page.active {
+    background: linear-gradient(90deg, #5b1b6d, #4a90e2);
+    color: #fff;
+    border-color: transparent;
+    font-weight: 600;
+}
+
+/* Tombol panah */
+.pagination .arrow {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 6px;
+    color: #555758;
+    font-size: 0.85rem;
+}
+
+    /* ================================
+    RESPONSIVE DESIGN
+    ================================ */
+    @media (max-width: 992px) {
+        .hero-content-artikel h1 {
+            font-size: 1.9rem;
+        }
+
+        .mitra-thumb {
+            width: 120px;
+            height: 80px;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .hero-artikel {
+            height: 50vh;
+        }
+
+        .hero-content-artikel h1 {
+            font-size: 1.5rem;
+            padding: 0 20px;
+        }
+
+        .mitra-item {
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .mitra-meta {
+            text-align: center;
+        }
+
+        .mitra-thumb {
+            width: 100%;
+            height: 180px;
+            max-width: 350px;
+        }
+    }

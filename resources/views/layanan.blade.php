@@ -11,7 +11,6 @@
     <div class="hero-overlay"></div>
 
     <div class="hero-content-layanan">
-        <div class="hero-left-border"></div>
         <h1>LAYANAN KAMI</h1>
     </div>
 </section>
